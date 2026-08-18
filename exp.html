@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html>
+    <title>Site Testing</title>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="css/styles.css"/>
+    <link rel="icon" type="favicon" href="img/cliov-favicon.ico">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js" defer></script>
+    <style>
+        /* Starts on a new line, takes up entire width available */
+        .block {
+            background-color: hsl(0, 100%, 75%);
+            display: block; /* optional */
+        }
+
+        /* Does not start on a new line, width and height cannot be adjusted */
+        .inline {
+            background-color: hsl(204, 100%, 75%);
+            display: inline; /* optional */
+        }
+
+        /* Does not start on a new line, but width and height can be adjusted */
+        .inline-block {
+            background-color: hsl(131, 100%, 75%);
+            display: inline-block; 
+            width: 60px; 
+            height: 40px;
+        }
+
+        /* Removes content from page */
+        .none {
+            display: none;
+            width: 100px;
+            height: 100px;
+        }
+
+        /* Hides content from page */
+        .hidden {
+            visibility: hidden;
+            width: 100px;
+            height: 100px;
+        }
+
+        #box1 {
+            width: 200px;
+            height: 200px;
+            background-color: hsl(188, 100%, 63%);
+            position: relative;
+        }
+        #box2 {
+            width: 100px;
+            height: 100px;
+            background-color: hsl(0, 100%, 65%);
+            position: absolute;
+            top: 50px;
+            left: 50px;
+        }
+
+        /* Dropdown menu example */
+        .dropdown {
+            display: inline-block;
+            margin-top: 10px;
+        }
+        .dropdown button {
+            background-color: hsl(0, 0%, 80%);
+            color: white;
+            padding: 10px 15px;
+            font-size: 16px;
+            border: none;
+            cursor: pointer;
+        }
+        .dropdown a {
+            display: block;
+            color: black;
+            text-decoration: none;
+            padding: 10px 15px;
+        }
+        .dropdown .content {
+            display: none;
+            position: absolute;
+            background-color: hsl(0, 0%, 95%);
+            min-width: 100px;
+            box-shadow: 2px 2px 5px hsla(0, 0%, 0%, 0.8);
+        }
+        .dropdown:hover .content {
+            display: block;
+        }
+        .dropdown:hover button {
+            background-color: hsl(0, 0%, 70%);
+        }
+        .dropdown a:hover {
+            background-color: hsl(0, 0%, 90%);
+        }
+
+        /* Navigation bar example */
+        .navbar ul {
+            list-style-type: none;
+            background-color: hsl(0, 0%, 25%);
+            padding: 0px;
+            margin: 0px;
+            overflow: hidden;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            padding: 15px;
+            display: block;
+            text-align: center;
+        }
+        .navbar a:hover {
+            background-color: hsl(0, 0%, 10%);
+        }
+        .navbar li {
+            float:left;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+        }
+        
+        .box-container {
+            min-height: 400px; /* Adjust the height of the container */
+            border: 2px solid rgb(177, 177, 177);
+            display: flex;
+            justify-content: center; /* Align items along horizontal axis */
+            align-items: center; /* Align items along vertical axis */
+            flex-direction: row; /* row, column */
+            column-gap: 15px; /* Adjust size of column gap between elements */
+            row-gap: 0; /* Adjust size of row gap between elements */
+            flex-wrap: wrap;
+        }
+
+        .box-item {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 200px;
+            width: 200px;
+            background-color: #0071FF;
+            font-size: 40pt;
+        }
+
+    </style>
+<head>
+    <body>
+        <div class="block">block</div>
+        <span class="inline">inline</span>
+        <div class="inline-block">inline block</div>
+        <div class="none">disabled element</div>
+        <div class="hidden">hidden element</div>
+        
+        <div id="box1"> relative
+            <div id="box2">absolute</div>
+        </div>
+
+        <h3>Dropdown</h3>
+        <div class="dropdown">
+            <button>Pages</button>
+            <div class="content">
+                <a href="">My Mission</a>
+                <a href="">About</a>
+                <a href="">Contact</a>
+            </div>
+        </div>
+
+        <h3>Navigation Bar</h3>
+        <nav class="navbar">
+            <ul>
+                <li><a href="">Home</a></li>
+                <li><a href="">My Mission</a></li>
+                <li><a href="">About</a></li>
+                <li><a href="">Contact</a></li>
+            </ul>
+        </nav>
+
+       <div class="box-container">
+            <div class="box-item">1</div>
+            <div class="box-item">2</div>
+            <div class="box-item">3</div>
+            <div class="box-item">4</div>
+            <div class="box-item">5</div>
+        </div>
+
+        
+
+    </body>
+</head>
+</html>

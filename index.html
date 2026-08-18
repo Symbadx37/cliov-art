@@ -1,15 +1,105 @@
 <!DOCTYPE html>
 <html>
-    <title>Cliov Art - Home</title>
-    <meta charset="UTF-8"/>
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="stylesheet" href="css/styles.css"/>
-    <link rel="icon" type="favicon" href="img/cliov-favicon.ico">
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js" defer></script>
-    <script src="js/main.js"></script>
-<head>
+    <head>
+        <title>Cliov Art - Home</title>
+        <meta charset="UTF-8"/>
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="stylesheet" href="css/styles.css"/>
+        <link rel="icon" type="favicon" href="img/cliov-favicon.ico">
+        <script src="https://kit.fontawesome.com/4ff21cafd3.js" crossorigin="anonymous"></script>
+        <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js" defer></script>
+        <script src="js/cpt/navbar_component.js" defer></script>
+        <script src="js/main.js" defer></script>
+    </head>
+    
     <body>
-        <div>Hi I'm cliov! Welcome to my new shiny website made by my amaaaaazing boyfriend :3</div>
+        <header class="site-header">
+            <h1>Cliov Art</h1>
+        </header>
+
+        <!-- Injected navbar component -->
+        <navbar-component></navbar-component>
+
+        <!-- Main content area -->
+        <main>
+            <span>Welcome to the home page.</span>
+        </main>
     </body>
-</head>
+
+    <style>
+        .site-header {
+            background-color: hsl(0, 0%, 85%);
+            padding: 15px;
+            text-align: center;
+        }
+        
+        /* Navbar container */
+        .navbar {
+            overflow: hidden;
+            background-color: hsl(0, 0%, 25%);
+        }
+
+        /* Links inside navbar */
+        .navbar a {
+            float: left;
+            text-decoration: none;
+            color: white;
+            text-align: center;
+            padding: 14px 16px;
+            font-size: 18px;
+        }
+
+        /* Dropdown container */
+        .dropdown {
+            float: left;
+            overflow: hidden;
+        }
+
+        /* Dropdown button */
+        .dropdown .dropdown-button {
+            font-size: 18px;
+            border: none;
+            outline: none;
+            color: white;
+            padding: 14px 16px;
+            background-color: inherit; /* Inherits navbar background color */
+            margin: 0; /* Important for vertical align on mobile phones */
+        }
+
+        /* Dropdown content */
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: hsl(0, 0%, 95%);
+            min-width: 100px;
+            box-shadow: 2px 2px 5px hsla(0, 0%, 0%, 0.8);
+            z-index: 1;
+        }
+
+        /* Links inside the dropdown */
+        .dropdown-content a {
+            float: none;
+            color: black;
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;
+            text-align: left;
+        }
+
+        /* Show the dropdown menu on hover */
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        /* Hover highlight for navbar links */
+        .navbar a:hover, .dropdown:hover .dropdown-button {
+            background-color: hsl(0, 0%, 70%);
+            transition: 0.15s ease;
+        }
+
+        /* Hover highlight for dropdown links */
+        .dropdown-content a:hover {
+            background-color: hsl(0, 0%, 90%);
+        }
+    </style>
 </html>
