@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Site Testing</title>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="css/styles.css"/>
+    <link rel="icon" type="favicon" href="img/cliov-favicon.ico">
+    <script src="https://kit.fontawesome.com/4ff21cafd3.js" crossorigin="anonymous"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js" defer></script>
+</head>
+<body>
+    <div class="parent-grid">
+        <header id="HEADER-CONTAINER"></header>
+        <nav id="NAVBAR-CONTAINER" class="nested-grid">
+            <a href="" style="grid-area: one" class="navbar-item">Home</a>
+            <a href="" style="grid-area: two" class="navbar-item">Media</a>
+            <a href="" style="grid-area: three" class="navbar-item">Our Mission</a>
+            <a href="" style="grid-area: four" class="navbar-item">Contact</a>
+            <a href=""style="grid-area: five" class="navbar-item">Donate</a>
+        </nav>
+        <main id="CONTENT-CONTAINER">
+            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Atfinibus cursus cras sed quis dictum lorem at. Portamaximus bibendum erat faucibus nunc. 
+                Acnulla quam ac in at eget augue sagittis eget. Risussed nisi maecenas faucibus metus eros. Duimollis commodo sem ac. Mattissit lobortis vehicula
+                condimentum.</p>
+            <p>Hendreriturna quis risus eu. Facilisisfermentum lacus nisi nullam egestas. Acinteger integer nec vivamus justo. Atpurus ac leo mauris nisi nunc. 
+                Viverraluctus pulvinar proin suscipit sapien. Maurisnec donec consectetur ac. Mauristortor lacus leo sollicitudin. Vestibulumlibero aenean imperdiet
+                placerat sed. Estfusce mollis nullam augue nisl tortor pulvinar. Felisefficitur nec dapibus vel id aliquet tempor. Mieu sit vestibulum egestas non
+                maecenas aliquet. Acrhoncus varius sem eu vehicula sollicitudin in. Maecenasdonec ut magna congue. Consecteturfringilla lorem orci sagittis. 
+                Facilisisfermentum lacus nisi nullam egestas.</p>
+            <p>Portamaximus bibendum erat faucibus nunc. Idtempor nec sem in efficitur quam. Odiovarius id tincidunt posuere et odio metus. Eteros urna velit nec
+                blandit facilisis eu. Liberodui sit rhoncus purus dui dui ac. Anteullamcorper diam morbi pulvinar amet leo. Arcuipsum tortor magna euismod mauris. 
+                Nuncmattis iaculis at scelerisque a blandit. Vulputateinterdum venenatis maecenas. Estfusce mollis nullam augue nisl tortor pulvinar. Liberodui sit
+                rhoncus purus dui dui ac. Sagittisurna lacus suscipit a scelerisque. Odiovarius id tincidunt posuere et odio metus. Ligulavel sagittis sed. 
+                Enimlaoreet ante vehicula lorem sed.</p>
+            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Atfinibus cursus cras sed quis dictum lorem at. Portamaximus bibendum erat faucibus nunc. 
+                Acnulla quam ac in at eget augue sagittis eget. Risussed nisi maecenas faucibus metus eros. Duimollis commodo sem ac. Mattissit lobortis vehicula 
+                condimentum.</p>
+        </main>
+        <aside id="SIDEBAR-CONTAINER"></aside>
+        <footer id="FOOTER-CONTAINER"></footer>
+    </div>
+</body>
+</html>
+<style>
+    .parent-grid {
+        height: 100vh;
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr 250px;
+        grid-template-rows: 100px 50px 1fr 100px;
+        grid-template-areas: 
+            "header header header header"
+            "navbar navbar navbar navbar"
+            "content-area content-area content-area sidebar"
+            "footer footer footer footer";
+
+        .nested-grid {
+            display: grid;
+            grid-template-columns: 1fr repeat(5, fit-content(250px)) 1fr;
+            grid-template-rows: 50px;
+            place-items: center;
+            grid-template-areas:
+                ". one two three four five .";
+            
+            > a {
+               padding: 0.8em;
+               color: white;
+               font-weight: 500;
+               position: cursor;
+               font-size: 18px;
+               text-decoration: none;
+               &:hover{
+                    background-color: hsl(0, 0%, 70%);
+                    transition: 0.15s ease;
+               } 
+            }
+        }
+
+        #HEADER-CONTAINER {
+            grid-area: header;
+            background-color: hsl(0, 0%, 83%);
+        }
+        #NAVBAR-CONTAINER {
+            grid-area: navbar;
+            background-color: hsl(0, 0%, 43%);
+        }
+        #CONTENT-CONTAINER {
+            grid-area: content-area;
+            background-color: white;
+        }
+        #SIDEBAR-CONTAINER {
+            grid-area: sidebar;
+            background-color: hsl(0, 0%, 93%);
+        }
+        #FOOTER-CONTAINER {
+            grid-area: footer;
+            background-color: hsl(0, 0%, 35%);;
+        }
+    }
+</style>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Site Template</title>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="css/styles.css"/>
+    <link rel="icon" type="favicon" href="img/cliov-favicon.ico">
+    <script src="https://kit.fontawesome.com/4ff21cafd3.js" crossorigin="anonymous"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js" defer></script>
+</head>
+<body>
+    <main>
+        <p>Fonts</p>
+        <p style="padding-left: 1em; font-family: var(--primary-font-family);">This is font one.</p>
+        <p style="padding-left: 1em; font-family: var(--secondary-font-family);">This is font two.</p>
+        <p style="padding-left: 1em; font-family: var(--tertiary-font-family);">This is font three.</p>
+        <p>Color Palette</p>
+        <div class="palette-container">
+            <div style="background-color: var(--primary-color);"></div>
+            <div style="background-color: var(--secondary-color);"></div>
+            <div style="background-color: var(--tertiary-color);"></div>
+            <div style="background-color: black;"></div>
+            <div style="background-color: white;"></div>
+        </div>
+
+        <p>Buttons</p>
+        <button class="button-container">Click Me</button>
+        
+        <p>Growable Icons</p>
+        <div class="icon-container">
+            <a href=""><i class="fa-brands fa-facebook-f icon grow"></i></a>
+            <a href=""><i class="fa-brands fa-twitter icon grow"></i></a>
+            <a href=""><i class="fa-brands fa-discord icon grow"></i></a>
+            <a href=""><i class="fa-brands fa-youtube icon grow"></i></a>
+            <a href=""><i class="fa-brands fa-github icon grow"></i></a>
+        </div>
+
+    </main>
+</body>
+</html>
+<style>
+    .palette-container {
+        display: flex;
+        justify-content: left;
+        gap: 10px;
+    }
+    .palette-container div {
+        display: flex;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        border: 2px solid #d7d6d6;
+    }
+
+    /* Growable Buttons */
+    .button-container {
+        background-color: var(--primary-color);
+        border: 1px solid var(--tertiary-color);
+        border-radius: var(--standard-border-radius);
+        padding: 8px 16px 8px 16px;
+        transition: all 200ms ease-in-out;
+        cursor: pointer;
+        &:hover {
+            transform: scale(1.1);
+        }
+    }
+   
+    /* Growable Icons */
+    .icon-container { /* A */
+        padding: 0.75em 0.25em;
+        a { /* B  */
+            text-decoration: none;
+            .icon { /* C */
+                padding: 2px;
+                font-size: 1.75em;
+                display: inline-block;
+                color: var(--primary-color);
+                &.grow { /* D */
+                    transition: all 200ms ease-in-out;
+                    &:hover { /* E */
+                        transform: scale(1.25);
+                    }
+                }
+            }
+        }
+    }
+</style>

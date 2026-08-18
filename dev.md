@@ -8,3 +8,6 @@
 - Color Palette
 - JS Templates for navigation bar and page footer
 - Variable Naming Conventions
+
+# Current Version
+>> 0.0.1.5_26818
