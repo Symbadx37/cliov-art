@@ -13,11 +13,18 @@
     <div class="parent-grid">
         <header id="HEADER-CONTAINER"></header>
         <nav id="NAVBAR-CONTAINER" class="nested-grid">
-            <a href="" style="grid-area: one" class="navbar-item">Home</a>
-            <a href="" style="grid-area: two" class="navbar-item">Media</a>
-            <a href="" style="grid-area: three" class="navbar-item">Our Mission</a>
-            <a href="" style="grid-area: four" class="navbar-item">Contact</a>
-            <a href=""style="grid-area: five" class="navbar-item">Donate</a>
+            <a href="" class="navbar-item" style="grid-area: one" >Home</a>
+            <div class="dropdown" style="grid-area: two">
+                <button>Media</button>
+                <div class="dropdown-content">
+                    <a href="">Art</a>
+                    <a href="">Webtoon</a>
+                    <a href="">Graphic Novel</a>
+                </div>
+            </div>
+            <a href="" class="navbar-item" style="grid-area: three">Our Mission</a>
+            <a href="" class="navbar-item" style="grid-area: four">Contact</a>
+            <a href="" class="navbar-item" style="grid-area: five">Donate</a>
         </nav>
         <main id="CONTENT-CONTAINER">
             <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Atfinibus cursus cras sed quis dictum lorem at. Portamaximus bibendum erat faucibus nunc. 
@@ -43,7 +50,7 @@
 </body>
 </html>
 <style>
-    .parent-grid {
+    .parent-grid { /* Site Container */
         height: 100vh;
         display: grid;
         grid-template-columns: 1fr 1fr 1fr 250px;
@@ -54,7 +61,7 @@
             "content-area content-area content-area sidebar"
             "footer footer footer footer";
 
-        .nested-grid {
+        .nested-grid { /* Navbar container */
             display: grid;
             grid-template-columns: 1fr repeat(5, fit-content(250px)) 1fr;
             grid-template-rows: 50px;
@@ -62,17 +69,60 @@
             grid-template-areas:
                 ". one two three four five .";
             
-            > a {
+            > a { /* Navbar anchors */
                padding: 0.8em;
                color: white;
                font-weight: 500;
                position: cursor;
                font-size: 18px;
                text-decoration: none;
-               &:hover{
+               &:hover {
                     background-color: hsl(0, 0%, 70%);
                     transition: 0.15s ease;
                } 
+            }
+
+            .dropdown { /* Dropdown Container */
+                font-size: 18px;
+                float: left;
+                overflow: hidden;
+                > button { /* Dropdown Button */
+                    font-size: 18px;
+                    font-family: 'Cause';
+                    font-weight: 500;
+                    border: none;
+                    outline: none;
+                    color: white;
+                    padding: 0.8em;
+                    background-color: inherit;
+                    &:hover {
+                        background-color: hsl(0, 0%, 70%);
+                        transition: 0.25s ease;
+                    }
+                }
+                &:hover .dropdown-content {
+                    display: block;
+                }
+                .dropdown-content { /* Dropdown Content */
+                    display: none;
+                    position: absolute;
+                    background-color: hsl(0, 0%, 95%);
+                    min-width: 100px;
+                    box-shadow: 2px 2px 4px hsla(0, 0%, 0%, 0.7);
+                    z-index: 1;
+                    > a { /* Dropdown Content Anchors */
+                        text-decoration: none;
+                        float: none;
+                        color: black;
+                        padding: 12px 16px;
+                        display: block;
+                        text-align: left;
+                        &:hover {
+                            background-color: hsl(0, 0%, 90%);
+                            transition: 0.25s ease;
+                        }
+                    }
+                }  
             }
         }
 
