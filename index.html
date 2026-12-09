@@ -13,7 +13,9 @@
     </head>
     <body>
         <div class="parent-grid">
-            <header id="HEADER-CONTAINER"></header>
+            <header id="HEADER-CONTAINER">
+                <div></div>
+            </header>
             <nav id="NAVBAR-CONTAINER" class="nested-grid">
                 <a href="" class="navbar-item" style="grid-area: one" >Home</a>
                 <div class="dropdown" style="grid-area: two">
@@ -28,26 +30,19 @@
                 <a href="" class="navbar-item" style="grid-area: four">Contact</a>
                 <a href="" class="navbar-item" style="grid-area: five">Donate</a>
             </nav>
+            <aside id="LEFT-SIDEBAR-CONTAINER">
+                <div></div>
+            </aside>
             <main id="CONTENT-CONTAINER">
-                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Atfinibus cursus cras sed quis dictum lorem at. Portamaximus bibendum erat faucibus nunc. 
-                    Acnulla quam ac in at eget augue sagittis eget. Risussed nisi maecenas faucibus metus eros. Duimollis commodo sem ac. Mattissit lobortis vehicula
-                    condimentum.</p>
-                <p>Hendreriturna quis risus eu. Facilisisfermentum lacus nisi nullam egestas. Acinteger integer nec vivamus justo. Atpurus ac leo mauris nisi nunc. 
-                    Viverraluctus pulvinar proin suscipit sapien. Maurisnec donec consectetur ac. Mauristortor lacus leo sollicitudin. Vestibulumlibero aenean imperdiet
-                    placerat sed. Estfusce mollis nullam augue nisl tortor pulvinar. Felisefficitur nec dapibus vel id aliquet tempor. Mieu sit vestibulum egestas non
-                    maecenas aliquet. Acrhoncus varius sem eu vehicula sollicitudin in. Maecenasdonec ut magna congue. Consecteturfringilla lorem orci sagittis. 
-                    Facilisisfermentum lacus nisi nullam egestas.</p>
-                <p>Portamaximus bibendum erat faucibus nunc. Idtempor nec sem in efficitur quam. Odiovarius id tincidunt posuere et odio metus. Eteros urna velit nec
-                    blandit facilisis eu. Liberodui sit rhoncus purus dui dui ac. Anteullamcorper diam morbi pulvinar amet leo. Arcuipsum tortor magna euismod mauris. 
-                    Nuncmattis iaculis at scelerisque a blandit. Vulputateinterdum venenatis maecenas. Estfusce mollis nullam augue nisl tortor pulvinar. Liberodui sit
-                    rhoncus purus dui dui ac. Sagittisurna lacus suscipit a scelerisque. Odiovarius id tincidunt posuere et odio metus. Ligulavel sagittis sed. 
-                    Enimlaoreet ante vehicula lorem sed.</p>
-                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Atfinibus cursus cras sed quis dictum lorem at. Portamaximus bibendum erat faucibus nunc. 
-                    Acnulla quam ac in at eget augue sagittis eget. Risussed nisi maecenas faucibus metus eros. Duimollis commodo sem ac. Mattissit lobortis vehicula 
-                    condimentum.</p>
+                <div>This is the main content area. All main page content should go here.</div>
             </main>
-            <aside id="SIDEBAR-CONTAINER"></aside>
-            <footer id="FOOTER-CONTAINER"></footer>
+            <aside id="RIGHT-SIDEBAR-CONTAINER">
+                <div></div>
+            </aside>
+            <footer id="FOOTER-CONTAINER">
+                <div></div>
+                <div></div>
+            </footer>
         </div>
     </body>
 </html>
@@ -55,13 +50,13 @@
     .parent-grid { /* Site Container */
         height: 100vh;
         display: grid;
-        grid-template-columns: 1fr 1fr 1fr 250px;
-        grid-template-rows: 100px 50px 1fr 100px;
+        grid-template-columns: 250px 1fr 250px;
+        grid-template-rows: 50px 50px 1fr 100px;
         grid-template-areas: 
-            "header header header header"
-            "navbar navbar navbar navbar"
-            "content-area content-area content-area sidebar"
-            "footer footer footer footer";
+            "header header header"
+            "navbar navbar navbar"
+            "left-sidebar content-area right-sidebar"
+            "footer footer footer";
 
         .nested-grid { /* Navbar container */
             display: grid;
@@ -74,13 +69,13 @@
             > a { /* Navbar anchors */
                padding: 0.8em;
                color: white;
-               font-weight: 500;
+               font-weight: 600;
                position: cursor;
                font-size: 18px;
                text-decoration: none;
                &:hover {
-                    background-color: hsl(0, 0%, 70%);
-                    transition: 0.15s ease;
+                    background-color: alpha(from var(--compliment-color) / 75%);
+                    transition: 0.15s ease-in-out;
                } 
             }
 
@@ -91,15 +86,16 @@
                 > button { /* Dropdown Button */
                     font-size: 18px;
                     font-family: 'Cause';
-                    font-weight: 500;
+                    font-weight: 600;
                     border: none;
                     outline: none;
-                    color: white;
+                    color: var(--bright-color);
                     padding: 0.8em;
                     background-color: inherit;
+                    cursor: pointer;
                     &:hover {
-                        background-color: hsl(0, 0%, 70%);
-                        transition: 0.25s ease;
+                        background-color: alpha(from var(--compliment-color) / 75%);
+                        transition: 0.15s ease-in-out;
                     }
                 }
                 &:hover .dropdown-content {
@@ -108,7 +104,7 @@
                 .dropdown-content { /* Dropdown Content */
                     display: none;
                     position: absolute;
-                    background-color: hsl(0, 0%, 95%);
+                    background-color: var(--bright-color);
                     min-width: 100px;
                     box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
                     z-index: 1;
@@ -116,12 +112,13 @@
                         text-decoration: none;
                         float: none;
                         color: black;
+                        font-weight: 400;
                         padding: 12px 16px;
                         display: block;
                         text-align: left;
                         &:hover {
-                            background-color: hsl(0, 0%, 90%);
-                            transition: 0.25s ease;
+                            background-color: hsla(0, 0%, 35%, 0.2);
+                            transition: 0.15s ease-in-out;
                         }
                     }
                 }  
@@ -130,23 +127,55 @@
 
         #HEADER-CONTAINER {
             grid-area: header;
-            background-color: hsl(0, 0%, 83%);
+            background-color: hsl(0, 0%, 93%, 0.1);
+            grid-column: 1 / 4;
         }
         #NAVBAR-CONTAINER {
             grid-area: navbar;
-            background-color: hsl(0, 0%, 43%);
+            background-color: alpha(from var(--primary-color) / 75%);
+            border-radius: 20px;
+            grid-column: 2 / 3;
         }
         #CONTENT-CONTAINER {
             grid-area: content-area;
-            background-color: white;
+            background-color: hsla(0, 0%, 100%, 0.3);
+            margin: 1rem; margin-top: 2rem;
+
+            grid-column: 2 / 3;
+            align-content: start; justify-items: center;
         }
-        #SIDEBAR-CONTAINER {
-            grid-area: sidebar;
-            background-color: hsl(0, 0%, 93%);
+        #LEFT-SIDEBAR-CONTAINER {
+            grid-area: left-sidebar;
+            background-color: hsla(0, 0%, 100%, 0.3);
+            margin: 1rem;
+            float: left; /* moves sidebar to left side of screen*/
+
+            grid-column: 1 / 2;
+            align-content: center; justify-items: center;
+        }
+        #RIGHT-SIDEBAR-CONTAINER {
+            grid-area: right-sidebar;
+            background-color: hsla(0, 0%, 100%, 0.3);
+            margin: 1rem;
+
+            grid-column: 3 / 4;
+            align-content: center; justify-items: center;
         }
         #FOOTER-CONTAINER {
             grid-area: footer;
-            background-color: hsl(0, 0%, 35%);;
+            background-color: hsla(0, 0%, 83%, 0.3);
+            grid-column: 1 / 4;
+            display: grid;
+            grid-template-columns: 0;
+            grid-template-rows: 0;
+
+            div:nth-of-type(1) {
+                place-self: center;
+            }
+
+            div:nth-of-type(2) {
+                place-self: center;
+            }
         }
     }
 </style>

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Cliov Art - Home</title>
+        <meta charset="UTF-8"/>
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="stylesheet" href="css/styles.css"/>
+        <link rel="icon" type="favicon" href="img/cliov-favicon.ico">
+        <script src="https://kit.fontawesome.com/4ff21cafd3.js" crossorigin="anonymous"></script>
+        <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js" defer></script>
+        <script src="js/cpt/navbar_component.js" defer></script>
+        <script src="js/main.js" defer></script>
+    </head>
+    <body>
+        <div class="parent-grid">
+            <header id="HEADER-CONTAINER">
+                <div>Header</div>
+            </header>
+            <nav id="NAVBAR-CONTAINER" class="nested-grid">
+                <div>Navbar</div>
+            </nav>
+            <aside id="LEFT-SIDEBAR-CONTAINER">
+                <div>Left sidebar</div>
+            </aside>
+            <main id="CONTENT-CONTAINER">
+                <div>Content area</div>
+            </main>
+            <aside id="RIGHT-SIDEBAR-CONTAINER">
+                <div>Right sidebar</div>
+            </aside>
+            <footer id="FOOTER-CONTAINER">
+                <div>Footer</div>
+            </footer>
+        </div>
+    </body>
+</html>
+<style>
+    .parent-grid { /* Site Container */
+        height: 100vh;
+        display: grid;
+        grid-template-columns: 230px 1fr 1fr 230px;
+        grid-template-rows: 100px 50px 1fr 100px;
+        grid-template-areas: 
+            "header header header header"
+            "navbar navbar navbar navbar"
+            "left-sidebar content-area content-area right-sidebar"
+            "footer footer footer footer";
+
+        #HEADER-CONTAINER {
+            grid-area: header;
+            background-color: hsl(0, 0%, 93%, 0.1);
+
+            grid-column: 1 / 5;
+            align-content: center; justify-items: center;
+            font-family: monospace;
+        }
+        #NAVBAR-CONTAINER {
+            grid-area: navbar;
+            background-color: hsla(0, 0%, 64%, 0.3);
+
+            grid-column: 1 / 5;
+            align-content: center; justify-items: center;
+            font-family: monospace;
+        }
+        #CONTENT-CONTAINER {
+            grid-area: content-area;
+            background-color: hsl(0, 0%, 83%, 0.3);
+
+            grid-column: 2 / 4;
+            align-content: center; justify-items: center;
+            font-family: monospace;
+        }
+        #LEFT-SIDEBAR-CONTAINER {
+            grid-area: left-sidebar;
+            background-color: hsl(0, 0%, 93%, 0.3);
+            float: left; /* moves sidebar to left side of screen*/
+
+            grid-column: 1 / 2;
+            align-content: center; justify-items: center;
+            font-family: monospace;
+        }
+        #RIGHT-SIDEBAR-CONTAINER {
+            grid-area: right-sidebar;
+            background-color: hsl(0, 0%, 93%, 0.3);
+
+            grid-column: 4 / 5;
+            align-content: center; justify-items: center;
+            font-family: monospace;
+        }
+        #FOOTER-CONTAINER {
+            grid-area: footer;
+            background-color: hsla(0, 0%, 61%, 0.3);
+
+            grid-column: 1 / 5; grid-row: 4/5;
+            align-content: center; justify-items: center;
+            font-family: monospace;
+        }
+    }
+</style>
