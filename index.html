@@ -5,7 +5,7 @@
         <meta charset="UTF-8"/>
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <link rel="stylesheet" href="css/styles.css"/>
-        <link rel="icon" type="favicon" href="img/cliov-favicon.ico">
+        <link rel="icon" type="favicon" href="img/favicon/cliov-favicon.ico">
         <script src="https://kit.fontawesome.com/4ff21cafd3.js" crossorigin="anonymous"></script>
         <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js" defer></script>
         <script src="js/cpt/navbar_component.js" defer></script>
@@ -16,25 +16,43 @@
             <header id="HEADER-CONTAINER">
                 <div></div>
             </header>
-            <nav id="NAVBAR-CONTAINER" class="nested-grid">
-                <a href="" class="navbar-item" style="grid-area: one" >Home</a>
-                <div class="dropdown" style="grid-area: two">
-                    <button>Media</button>
-                    <div class="dropdown-content">
-                        <a href="">Art</a>
-                        <a href="">Webtoon</a>
-                        <a href="">Graphic Novel</a>
-                    </div>
-                </div>
-                <a href="" class="navbar-item" style="grid-area: three">Our Mission</a>
-                <a href="" class="navbar-item" style="grid-area: four">Contact</a>
-                <a href="" class="navbar-item" style="grid-area: five">Donate</a>
-            </nav>
+            <navbar-component id="NAVBAR-CONTAINER" class="nested-grid"></navbar-component>
             <aside id="LEFT-SIDEBAR-CONTAINER">
                 <div></div>
             </aside>
             <main id="CONTENT-CONTAINER">
-                <div>This is the main content area. All main page content should go here.</div>
+                <p>This is the main content area. All main page content should go here. This includes all paragraphs, images, and other elements that are page specific.</p>
+            
+                <div class="overlay-container">
+                    <img src="img\art\750521928.jpg">
+                    <div class="overlay">This is an image overlay.</div>
+                </div>
+                
+                <div class="overlay-container">
+                    <img src="img\art\652570895.jpg">
+                    <div class="overlay">This is an image overlay.</div>
+                </div>
+
+                <div class="overlay-container">
+                    <img src="img\art\510472665.jpg">
+                    <div class="overlay">This is an image overlay.</div>
+                </div>
+
+                <div class="overlay-container">
+                    <img src="img\art\623367536.jpg">
+                    <div class="overlay">This is an image overlay.</div>
+                </div>
+
+                <div class="overlay-container">
+                    <img src="img\art\625018425.jpg">
+                    <div class="overlay">This is an image overlay.</div>
+                </div>
+
+                <div class="overlay-container">
+                    <img src="img\art\446605000.jpg">
+                    <div class="overlay">This is an image overlay.</div>
+                </div>
+
             </main>
             <aside id="RIGHT-SIDEBAR-CONTAINER">
                 <div></div>
@@ -70,7 +88,7 @@
                padding: 0.8em;
                color: white;
                font-weight: 600;
-               position: cursor;
+               cursor: pointer;
                font-size: 18px;
                text-decoration: none;
                &:hover {
@@ -139,10 +157,48 @@
         #CONTENT-CONTAINER {
             grid-area: content-area;
             background-color: hsla(0, 0%, 100%, 0.3);
-            margin: 1rem; margin-top: 2rem;
-
             grid-column: 2 / 3;
-            align-content: start; justify-items: center;
+            margin: 1rem;
+            display: grid;
+            grid-template-columns: 1fr 400px 40px 400px 40px 400px 1fr;
+            grid-template-rows: 50px;
+
+            > div img { /* Crops all images to same size, regardless of original dimensions */
+                width: 400px;
+                height: 400px;
+                object-fit: cover;
+            }
+
+            p:nth-of-type(1) {
+                place-self: center;
+                grid-column: 1 / 9;
+                text-wrap: wrap;
+                text-align: center;
+            }
+            div:nth-of-type(1) {
+                place-self: start;
+                grid-column: 2 / 3;
+            }
+            div:nth-of-type(2) {
+                place-self: start;
+                grid-column: 4 / 5;
+            }
+            div:nth-of-type(3) {
+                place-self: start;
+                grid-column: 6 / 7;
+            }
+            div:nth-of-type(4) {
+                place-self: start;
+                grid-column: 2 / 3;
+            }
+            div:nth-of-type(5) {
+                place-self: start;
+                grid-column: 4 / 5;
+            }
+            div:nth-of-type(6) {
+                place-self: start;
+                grid-column: 6 / 7;
+            }
         }
         #LEFT-SIDEBAR-CONTAINER {
             grid-area: left-sidebar;
@@ -168,14 +224,6 @@
             display: grid;
             grid-template-columns: 0;
             grid-template-rows: 0;
-
-            div:nth-of-type(1) {
-                place-self: center;
-            }
-
-            div:nth-of-type(2) {
-                place-self: center;
-            }
         }
     }
 </style>

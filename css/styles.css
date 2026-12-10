@@ -35,7 +35,25 @@
     --tertiary-font-family: '', ;
 }
 
-
+ /* Image text overlay */
+.overlay-container {
+    display: flex;
+    position: relative; 
+    margin: 0.75rem;
+    
+    .overlay {
+        position: absolute;
+        top: 90%;
+        width: 100%;
+        place-self: end;
+        color: white; 
+        font-size: 14px; 
+        font-weight: 400; 
+        text-align: center; 
+        background: rgba(0, 0, 0, 0.6); 
+        padding: 12px 0 12px 0;
+    }
+}
 
 /* Default Styles */
 body {
@@ -65,7 +83,7 @@ h3 {
 }
 */
 p {
-    font-size: 18px;
-    font-weight: 300;
-    margin: 0.8em 0.5em;
+    font-size: 16px;
+    font-weight: 400;
+    margin: 0.5rem;
 }
