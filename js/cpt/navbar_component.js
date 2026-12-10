@@ -9,8 +9,8 @@ class Header extends HTMLElement {
             <button>Media</button>
             <div class="dropdown-content">
                 <a href="">Art</a>
-                <a href="">Webtoon</a>
-                <a href="">Graphic Novel</a>
+                <a href="">Short Stories</a>
+                <a href="">Graphic Novels</a>
             </div>
         </div>
       <a href="" class="navbar-item" style="grid-area: three">Our Mission</a>
