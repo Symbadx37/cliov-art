@@ -28,3 +28,5 @@ I'm an aspiring artist and writer with a passion for creativity, storytelling, a
 
 Browse My Work (button redirects to art page)
 ```
+
+Gradient generator: https://cssgradient.io/
